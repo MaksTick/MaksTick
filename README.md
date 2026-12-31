@@ -10,6 +10,8 @@ I build gameplay systems and backend services for B2B products. I’ve also work
 
 **Open to senior engineering opportunities** in game development and backend systems.
 
+**[Email me · msdtraff@gmail.com](mailto:msdtraff@gmail.com)**
+
 **[▶ Play Palanka](https://makstick.github.io/MaksTick/)** &nbsp; · &nbsp; [Swarm Engine](https://github.com/MaksTick/swarm-engine) &nbsp; · &nbsp; [Pulse](https://github.com/MaksTick/pulse) &nbsp; · &nbsp; [Vault](https://github.com/MaksTick/vault)
 
 <kbd> C++ </kbd> &nbsp; <kbd> C# </kbd> &nbsp; <kbd> Go </kbd> &nbsp; <kbd> Python </kbd> &nbsp; <kbd> Java </kbd>
