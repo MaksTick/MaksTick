@@ -5,7 +5,10 @@ const vm = require("node:vm");
 const assert = require("node:assert/strict");
 const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
 const code = html.match(/<script id="simulation">([\s\S]+?)<\/script>/)[1];
-const run = vm.runInNewContext(code + "\n(" + tests.toString() + ")", {});
+const run = vm.compileFunction(code + "\n(" + tests.toString() + ")(assert,console);", [
+  "assert",
+  "console",
+]);
 run(assert, console);
 
 function tests(assert, console) {
@@ -63,6 +66,20 @@ function tests(assert, console) {
       );
     }
   }
+  // Try all nine pairs of formations at seven stages of a crossing.
+  for (const from of kinds)
+    for (const to of kinds)
+      for (const at of [0, 35, 85, 100, 140, 250, 350]) {
+        reset();
+        assert(order(east, from));
+        for (let t = 0; t < at; t++) advance();
+        if (at === 85) gate();
+        if (at === 100) assert(order({ x: 18, y: 28 }, to));
+        else assert(order(goal, to, true));
+        for (let t = 0; t < 650 && arrived < N; t++) advance();
+        verify();
+      }
+  console.log("63 formation and turnaround cases passed.");
   let seed = 123,
     random = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
   let passed = 0,

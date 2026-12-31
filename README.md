@@ -1,27 +1,28 @@
-![MaksTick — Software Engineer · Game Systems and B2B SaaS](./skyline.svg)
+[![MaksTick — Software Engineer · Game Systems and B2B SaaS](./skyline.svg)](https://makstick.github.io/MaksTick/)
 
-## I’m Maks. I build game systems and B2B SaaS.
+## Maks · Gameplay & Backend Engineer
 
-I design gameplay mechanics and write the code behind them. On the backend, I build services that automate business workflows and connect products through APIs.
+I build real-time simulations and B2B services. My work ranges from routing a thousand agents through narrow gates to making sure a retried API request never counts twice.
 
-### Tech stack
+**[▶ Play Palanka](https://makstick.github.io/MaksTick/)** &nbsp; · &nbsp; [Swarm Engine](https://github.com/MaksTick/swarm-engine) &nbsp; · &nbsp; [Pulse](https://github.com/MaksTick/pulse) &nbsp; · &nbsp; [Vault](https://github.com/MaksTick/vault)
 
-<kbd> C# </kbd> &nbsp; <kbd> C++ </kbd> &nbsp; <kbd> Java </kbd> &nbsp; <kbd> Python </kbd> &nbsp; <kbd> Go (Golang) </kbd>
+<kbd> C++ </kbd> &nbsp; <kbd> C# </kbd> &nbsp; <kbd> Go </kbd> &nbsp; <kbd> Python </kbd> &nbsp; <kbd> Java </kbd>
+
+### Palanka · Real-time pathfinding
+
+[![Play the stockade crossing in your browser](./docs/preview.png)](https://makstick.github.io/MaksTick/)
+
+**Close the gate mid-march.** Watch 24 soldiers split around the stockade and reform on the other side. This standalone browser demo combines A* routing, formation planning and local steering.
+
+[Launch demo ↗](https://makstick.github.io/MaksTick/) · [Design notes](./docs/) · [Source](./docs/index.html) · [Tests](./docs/test.cjs)
 
 ### MaksTick Labs
 
-[![Swarm Engine — 1,000 agents navigating ten gates](https://raw.githubusercontent.com/MaksTick/swarm-engine/HEAD/docs/swarm.gif)](https://github.com/MaksTick/swarm-engine)
+| [Swarm Engine · C++17](https://github.com/MaksTick/swarm-engine) | [Pulse · Go](https://github.com/MaksTick/pulse) | [Vault · C#](https://github.com/MaksTick/vault) |
+| :--- | :--- | :--- |
+| [![Swarm](https://raw.githubusercontent.com/MaksTick/swarm-engine/HEAD/docs/swarm.gif)](https://github.com/MaksTick/swarm-engine) | [![Pulse](https://raw.githubusercontent.com/MaksTick/pulse/HEAD/docs/pulse.gif)](https://github.com/MaksTick/pulse) | [![Vault](https://raw.githubusercontent.com/MaksTick/vault/HEAD/docs/preview.gif)](https://github.com/MaksTick/vault) |
+| **Simulation** · 1,000 agents on precomputed routes through 10 gates. | **B2B SaaS** · In-memory usage metering with queued events and retry protection. | **Applied cryptography** · AES-GCM file encryption with fictional data and a public demo passphrase. |
 
-**[Swarm Engine](https://github.com/MaksTick/swarm-engine) · C++17**  
-1,000 agents follow precomputed routes through ten gates. The tests check 256,000 positions and verify that every agent returns to its starting point. Agents can overlap.
+**Cybersecurity interests** · API authentication, tenant isolation and applied cryptography.
 
-| [Pulse · Go](https://github.com/MaksTick/pulse) | [Vault · C#](https://github.com/MaksTick/vault) |
-| :--- | :--- |
-| [![Pulse API replay](https://raw.githubusercontent.com/MaksTick/pulse/HEAD/docs/pulse.gif)](https://github.com/MaksTick/pulse) | [![Vault round trip](https://raw.githubusercontent.com/MaksTick/vault/HEAD/docs/preview.gif)](https://github.com/MaksTick/vault) |
-| **Usage metering** · A bounded queue feeds a background worker. Retry the same event and the customer’s usage stays the same. In-memory demo. | **Applied cryptography** · Three fictional records make a round trip through AES-GCM encryption. Public demo passphrase. Never use real credentials. |
-
-Each repository includes a runnable demo, architecture diagram, tests and local benchmarks. Built with Codex.
-
-### Engineering interests
-
-**Cybersecurity & applied cryptography** — I’m interested in how services verify incoming events, detect tampering and keep each customer’s data isolated.
+<sub>Portfolio demos built with Codex. Each project includes source code and reproducible checks.</sub>

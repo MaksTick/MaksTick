@@ -367,6 +367,34 @@
           margin: 10px 0;
         }
       }
+      .fill {
+        height: 4px;
+        background: #31413e;
+        border-radius: 2px;
+        overflow: hidden;
+        margin: 12px 0 3px;
+      }
+      #progress {
+        height: 100%;
+        background: #ddb979;
+        transition: width 0.12s;
+      }
+      @media (min-width: 1051px) {
+        .tele {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+        }
+        .stats {
+          row-gap: 20px;
+        }
+      }
+      @media (min-width: 1051px) and (max-height: 805px) {
+        .stats {
+          row-gap: 10px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -429,6 +457,7 @@
               <div><b id="cells"></b>A* cells expanded</div>
               <div><b id="contact"></b>Pair corrections</div>
             </div>
+            <div class="fill" aria-hidden="true"><div id="progress"></div></div>
           </div>
           <hr />
           <p id="help" aria-live="polite"></p>
@@ -1250,6 +1279,7 @@
                 : plans > 1
                   ? "Rerouted"
                   : "Moving";
+        $("progress").style.width = (arrived / N) * 100 + "%";
         $("count").textContent = arrived + " / " + N;
         $("time").textContent = (elapsed * dt).toFixed(2) + " s";
         $("cells").textContent = expanded.toLocaleString("en-US");
