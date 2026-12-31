@@ -1,17 +1,20 @@
-![MaksTick — Gameplay Programmer. A pixel-art castle at sunset.](./skyline.svg)
+![MaksTick — Gameplay Programmer](./skyline.svg)
 
-## Hi, I’m Maks.
+## I’m Maks. I write gameplay code.
 
-I’m a gameplay programmer with a soft spot for strategy games. I like working on the gap between a player giving an order and the game making that order feel right.
+I design game mechanics and write the code that makes them work. My favorite problems come from strategy games, where one click can send an entire formation through a narrow gate.
 
-### What I care about
+<p align="center"><kbd> PATHFINDING </kbd> &nbsp; <kbd> UNIT MOVEMENT </kbd> &nbsp; <kbd> REAL-TIME SIMULATION </kbd></p>
 
-| | |
+### One order. A hundred units. One gate.
+
+Here’s how I’d break that movement problem down.
+
+| Stage | What happens under the hood |
 | :--- | :--- |
-| **Unit movement** | How do you get a squad through a narrow gate without losing its formation on the other side? |
-| **Game AI** | What makes an opponent’s next move feel clever, yet fair in hindsight? |
-| **Simulation** | Which decisions need to happen every tick, and which can wait? |
+| **01 &nbsp; Command** | Show the destination immediately. Queue the move for the next simulation tick. |
+| **02 &nbsp; Route** | Plan a shared route for the squad. Check the gate’s width against the formation’s footprint. |
+| **03 &nbsp; Passage** | Split the ranks into columns that fit. Give each unit a place in line so they don’t all fight for the same gap. |
+| **04 &nbsp; Regroup** | Assign formation slots beyond the gate, keeping nearby units together to avoid crossing paths. |
 
-### A small detail I like
-
-When a player clicks to move a squad, the destination marker can appear immediately, even if the path takes another tick to calculate. That tiny bit of feedback tells the player the game heard them.
+**My first stress test** &nbsp; Send a second squad through from the opposite side. Track how long each unit waits and watch for deadlocks.
