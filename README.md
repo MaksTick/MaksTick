@@ -4,9 +4,11 @@
 
 **Game systems &nbsp; / &nbsp; B2B SaaS &nbsp; / &nbsp; Applied cryptography**
 
-I’ve worked as a Senior Developer and Product Developer, building gameplay systems and backend services. My experience also includes applied cryptography.
+**2021 — Present** &nbsp; · &nbsp; Software development
 
-My commercial projects are covered by NDAs. The independent demos below show how I approach problems like rerouting a squad mid-march and keeping usage counts accurate when clients retry requests.
+I build gameplay systems and backend services for B2B products. My experience spans Senior Developer and Product Developer roles and includes work in applied cryptography.
+
+My commercial work is under NDA. These independent demos show how I approach engineering problems in practice.
 
 **[▶ Play Palanka](https://makstick.github.io/MaksTick/)** &nbsp; · &nbsp; [Swarm Engine](https://github.com/MaksTick/swarm-engine) &nbsp; · &nbsp; [Pulse](https://github.com/MaksTick/pulse) &nbsp; · &nbsp; [Vault](https://github.com/MaksTick/vault)
 
