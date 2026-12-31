@@ -1,7 +1,7 @@
-[![MaksTick — Senior Software Developer · Game Systems, B2B SaaS and Cryptography](./skyline.svg)](https://github.com/MaksTick/swarm-engine)
+[![MaksTick — Senior Software Developer · Game Systems, B2B SaaS and Cryptography](./skyline.svg)](https://makstick.github.io/MaksTick/)
 
 <p align="center">
-<a href="https://github.com/MaksTick/swarm-engine"><img width="32%" src="./assets/play.svg" alt="Swarm Engine · Game systems"></a>
+<a href="https://makstick.github.io/MaksTick/"><img width="32%" src="./assets/play.svg" alt="Launch Tactical Sandbox"></a>
 <a href="https://github.com/MaksTick/pulse"><img width="32%" src="./assets/backend.svg" alt="Explore Pulse · B2B SaaS"></a>
 <a href="https://github.com/MaksTick/vault"><img width="32%" src="./assets/security.svg" alt="Open Vault · Applied cryptography"></a>
 </p>
@@ -18,13 +18,21 @@ I build gameplay systems and backend services for B2B products. I’ve also work
 
 [![Email Maks · msdtraff@gmail.com](./assets/contact.svg)](mailto:msdtraff@gmail.com)
 
+### Swarm Engine · Tactical Sandbox
+
+[![Three wings of drones navigating the Ion Basin](./docs/preview.png)](https://makstick.github.io/MaksTick/)
+
+**[Launch sandbox ↗](https://makstick.github.io/MaksTick/)** &nbsp; · &nbsp; [How it works](./docs/) &nbsp; · &nbsp; [Tests](./docs/test.cjs)
+
+Command 234 drones in three wings. Send a wing to the beacon, then toggle the energy barrier mid-flight to see the route change. This standalone JavaScript simulation runs at 30 ticks per second.
+
 ### 🟣 Commercial experience · NDA
 
 - **Architecture** — I’ve owned technical decisions from system design through implementation, balancing reliability, scalability and infrastructure costs.
 - **Performance** — I’ve identified bottlenecks and measured how changes affected system performance and operating costs.
 - **Technical leadership** — I’ve reviewed code, mentored developers and helped teammates weigh design alternatives.
 
-Product names and production metrics are confidential. The examples below are independent projects with reproducible tests.
+Product names and production metrics are confidential. The demos on this page are independent projects with reproducible tests.
 
 ### 🟠 MaksTick Labs
 

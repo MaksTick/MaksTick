@@ -1,1 +1,1523 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><title>Swarm Engine</title><meta http-equiv="refresh" content="0; url=https://github.com/MaksTick/swarm-engine"><a href="https://github.com/MaksTick/swarm-engine">Swarm Engine</a></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Swarm Engine — Tactical Sandbox</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --cyan: #56eeff;
+        --line: #263446;
+        --muted: #93a7be;
+        --active: #56eeff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        min-height: 100vh;
+        margin: 0;
+        background: radial-gradient(ellipse at top left, #122338, transparent 48%), #070d16;
+        color: #edf6ff;
+        font:
+          14px/1.45 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+      }
+      main {
+        max-width: 1680px;
+        margin: auto;
+        padding: 0 3vw;
+      }
+      header,
+      .row,
+      .actions,
+      .brand,
+      .status,
+      .readout,
+      footer,
+      .bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      header {
+        height: 92px;
+      }
+      .brand {
+        gap: 16px;
+      }
+      .brand svg {
+        width: 48px;
+      }
+      h1 {
+        font-size: 23px;
+        margin: 0;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        line-height: 1.22;
+      }
+      .mono,
+      h2,
+      small,
+      .status,
+      .readout,
+      footer,
+      .counter {
+        font:
+          11px/1.4 ui-monospace,
+          SFMono-Regular,
+          Consolas,
+          monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+      }
+      .brand small {
+        color: #8ba4be;
+        letter-spacing: 0.24em;
+      }
+      .status {
+        color: #86eed0;
+        margin-right: 16px;
+        gap: 9px;
+      }
+      .status i,
+      .dot {
+        width: 7px;
+        height: 7px;
+        background: currentColor;
+        box-shadow: 0 0 12px currentColor;
+        border-radius: 50%;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        border: 1px solid #32425a;
+        border-radius: 8px;
+        background: #131e2d;
+        cursor: pointer;
+        padding: 10px 14px;
+        transition:
+          background 0.15s,
+          border-color 0.15s;
+      }
+      button:hover {
+        background: #20354a;
+        border-color: #7ba5bc;
+      }
+      button:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+      }
+      .actions {
+        gap: 8px;
+      }
+      .actions button {
+        font-size: 13px;
+        min-width: 82px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) clamp(280px, 22vw, 345px);
+        gap: 16px;
+      }
+      .viewport,
+      aside {
+        border: 1px solid #2a394e;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #0d1725;
+      }
+      .viewport {
+        display: flex;
+        flex-direction: column;
+        position: relative;
+      }
+      .readout,
+      .bottom {
+        padding: 14px 19px;
+        color: #9eb1c8;
+        min-height: 48px;
+      }
+      .readout strong {
+        color: #e2edfb;
+        font-weight: 500;
+      }
+      .readout span {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .readout .stripes {
+        width: 24px;
+        height: 10px;
+        background: repeating-linear-gradient(-58deg, var(--cyan) 0 3px, transparent 3px 6px);
+      }
+      .surface {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        position: relative;
+        background: #080f1b;
+        border-block: 1px solid #23364f;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        touch-action: manipulation;
+        cursor: crosshair;
+      }
+      .bottom {
+        font-size: 13px;
+        color: #c1d0e1;
+      }
+      .bottom label {
+        white-space: nowrap;
+        cursor: pointer;
+      }
+      input {
+        accent-color: var(--cyan);
+        vertical-align: middle;
+      }
+      aside {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        justify-content: space-between;
+      }
+      h2 {
+        font-weight: 500;
+        color: #94aac2;
+        margin: 0;
+      }
+      .counter {
+        color: #8097b0;
+        letter-spacing: 0.04em;
+      }
+      .wings {
+        display: grid;
+        gap: 8px;
+        margin-top: 13px;
+      }
+      .wing {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        text-align: left;
+        width: 100%;
+        padding: 13px;
+        background: #111d2d;
+        border-color: #253549;
+      }
+      .wing.selected {
+        border-color: var(--tint);
+        background: linear-gradient(100deg, color-mix(in srgb, var(--tint) 15%, #0d1725), #101c2b);
+        box-shadow: inset 3px 0 var(--tint);
+      }
+      .wing svg {
+        width: 37px;
+        filter: drop-shadow(0 0 6px color-mix(in srgb, var(--tint) 45%, transparent));
+      }
+      .wing strong {
+        display: block;
+        font-size: 16px;
+        letter-spacing: 0.02em;
+      }
+      .wing small {
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        color: var(--tint);
+      }
+      kbd {
+        background: #09121f;
+        border: 1px solid #2b3a50;
+        color: #b2c5dc;
+        font: 11px monospace;
+        border-radius: 5px;
+        padding: 3px 7px;
+      }
+      .wing kbd {
+        margin-left: auto;
+      }
+      #deploy {
+        width: 100%;
+        background: var(--active);
+        color: #06131d;
+        border: 0;
+        font-weight: 700;
+        padding: 14px;
+        margin-top: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      #deploy:hover {
+        filter: brightness(1.13);
+      }
+      .section {
+        border-top: 1px solid var(--line);
+        padding-top: 19px;
+      }
+      .switch {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        gap: 10px;
+        margin-top: 12px;
+        padding: 12px;
+        text-align: left;
+      }
+      .switch b {
+        font-size: 14px;
+        margin-right: auto;
+      }
+      .switch span {
+        width: 34px;
+        height: 19px;
+        border-radius: 20px;
+        background: #54627a;
+        padding: 3px;
+      }
+      .switch i {
+        display: block;
+        width: 13px;
+        height: 13px;
+        border-radius: 100%;
+        background: white;
+      }
+      .switch.on span {
+        background: #ff507f;
+      }
+      .switch.on i {
+        margin-left: auto;
+      }
+      .switch svg {
+        width: 25px;
+      }
+      .note {
+        font-size: 12px;
+        color: var(--muted);
+        margin: 10px 0 0;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-top: 14px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .stats b {
+        font:
+          500 23px/1.4 ui-monospace,
+          monospace;
+        display: block;
+        color: white;
+        letter-spacing: -0.06em;
+      }
+      #progress {
+        background: #253447;
+        height: 3px;
+        margin-top: 13px;
+      }
+      #bar {
+        background: var(--active);
+        height: 100%;
+      }
+      footer {
+        padding: 18px 0;
+        color: #7f94ae;
+        letter-spacing: 0.07em;
+        font-size: 10px;
+      }
+      footer span {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      @media (min-width: 1051px) and (max-height: 830px) {
+        header {
+          height: 72px;
+        }
+        aside {
+          gap: 13px;
+          padding: 16px;
+        }
+        .wing {
+          padding: 8px 12px;
+        }
+        .section {
+          padding-top: 14px;
+        }
+        .stats {
+          gap: 10px;
+        }
+        .readout,
+        .bottom {
+          padding: 10px 15px;
+          min-height: 40px;
+        }
+        .switch,
+        #deploy {
+          padding: 10px;
+        }
+        main {
+          max-width: calc(139vh + 285px);
+        }
+      }
+      @media (max-width: 1050px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        aside {
+          display: grid;
+          grid-template-columns: 1.3fr 1fr;
+          gap: 15px;
+        }
+        aside section:first-child {
+          grid-row: span 2;
+        }
+        .section {
+          border: none;
+          padding: 0;
+        }
+        header {
+          height: 74px;
+        }
+        .status {
+          display: none;
+        }
+        footer span:last-child {
+          display: none;
+        }
+      }
+      @media (max-width: 690px) {
+        main {
+          padding: 0 10px;
+        }
+        .brand {
+          gap: 7px;
+        }
+        .brand svg {
+          width: 30px;
+        }
+        h1 {
+          font-size: 15px;
+        }
+        .brand small {
+          font-size: 8px;
+        }
+        .actions {
+          gap: 4px;
+        }
+        .actions button {
+          font-size: 11px;
+          min-width: auto;
+          padding: 8px;
+        }
+        .actions button em {
+          display: none;
+        }
+        header {
+          height: 62px;
+        }
+        .layout {
+          gap: 10px;
+        }
+        .readout,
+        .bottom {
+          padding: 10px;
+          font-size: 10px;
+          min-height: auto;
+        }
+        .readout {
+          font-size: 9px;
+        }
+        .readout span {
+          gap: 5px;
+        }
+        .readout .stripes {
+          width: 14px;
+        }
+        .bottom {
+          font-size: 11px;
+        }
+        aside {
+          display: flex;
+          gap: 15px;
+          padding: 13px;
+        }
+        h2,
+        .counter {
+          font-size: 10px;
+        }
+        .wings {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 5px;
+          margin-top: 8px;
+        }
+        .wing {
+          padding: 8px 4px;
+          justify-content: center;
+          gap: 4px;
+        }
+        .wing strong {
+          font-size: 13px;
+        }
+        .wing small {
+          font-size: 8px;
+        }
+        .wing svg {
+          width: 23px;
+        }
+        .wing kbd {
+          display: none;
+        }
+        .stats {
+          grid-template-columns: repeat(4, 1fr);
+          gap: 6px;
+          font-size: 10px;
+        }
+        .stats b {
+          font-size: 17px;
+        }
+        #deploy {
+          padding: 12px;
+          margin-top: 9px;
+        }
+        .note {
+          font-size: 11px;
+        }
+        .switch {
+          margin-top: 7px;
+          padding: 9px;
+        }
+        .stats {
+          margin-top: 9px;
+        }
+        footer {
+          font-size: 8px;
+        }
+        .section {
+          border-top: 1px solid var(--line);
+          padding-top: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 52 48" fill="#56eeff">
+            <path d="M1 7 22 16 26 26 30 16 51 7 43 23 26 36 9 23Z" />
+            <path d="M11 30 26 40 41 30 26 47Z" fill="#449dff" />
+            <path d="M26 1 32 7 26 15 20 7Z" />
+          </svg>
+          <div>
+            <h1>SWARM ENGINE</h1>
+            <small>Tactical sandbox</small>
+          </div>
+        </div>
+        <div class="actions">
+          <div class="status"><i></i><span id="live">Simulation live</span></div>
+          <button id="speed">1×</button><button id="pause" aria-label="Pause or resume">Ⅱ Pause</button
+          ><button id="reset" aria-label="Reset simulation">↻ Reset</button>
+        </div>
+      </header>
+      <div class="layout">
+        <div class="viewport">
+          <div class="readout">
+            <span><i class="stripes"></i><strong>Sector 07</strong> / Ion Basin</span
+            ><span id="clock">T+ 00:00</span>
+          </div>
+          <div class="surface">
+            <canvas
+              width="1800"
+              height="1140"
+              aria-label="Top-down tactical flight surface. Select a wing and tap a destination."
+            ></canvas>
+          </div>
+          <div class="bottom">
+            <span id="hint" role="status">Select a wing, then click the terrain to redirect it.</span
+            ><label><input type="checkbox" id="paths" checked /> Routes</label>
+          </div>
+        </div>
+        <aside>
+          <section>
+            <div class="row">
+              <h2>Flight groups</h2>
+              <span class="counter">234 drones</span>
+            </div>
+            <div class="wings"></div>
+            <button id="deploy">Deploy to beacon <span>↗</span></button>
+          </section>
+          <section class="section">
+            <div class="row">
+              <h2>Field control</h2>
+              <kbd>B</kbd>
+            </div>
+            <button class="switch on" id="switch" aria-pressed="true">
+              <svg viewBox="0 0 28 28" fill="none" stroke="#ff668b" stroke-width="2">
+                <path d="m14 2 11 5v8l-4 6-7 5-7-5-4-6V7Z" />
+                <path d="m16 6-7 9h5l-2 6 7-10h-5Z" /></svg
+              ><b>Energy barrier</b><span><i></i></span>
+            </button>
+            <p class="note" id="tip">
+              Disable the field mid-flight to open a shortcut through the basin.
+            </p>
+          </section>
+          <section class="section">
+            <div class="row">
+              <h2>Wing telemetry</h2>
+              <span class="counter" id="unit">Vector</span>
+            </div>
+            <div class="stats">
+              <div><b id="moving">0</b>In flight</div>
+              <div><b id="landed">78</b>On station</div>
+              <div><b id="seconds">0.0 s</b>Order time</div>
+              <div><b id="solves">0</b>Total solves</div>
+            </div>
+            <div id="progress"><div id="bar"></div></div>
+          </section>
+        </aside>
+      </div>
+      <footer>
+        <span>Flow field navigation &nbsp; / &nbsp; 30 Hz simulation</span
+        ><span
+          ><kbd>1–3</kbd> Select wing <kbd>B</kbd> Barrier <kbd>Space</kbd> Pause
+          <kbd>R</kbd> Reset</span
+        >
+      </footer>
+    </main>
+    <script id="engine">
+      // Swarm Engine. World coordinates use a 1200 x 760 flight surface.
+      const cols = 120,
+        rows = 76,
+        total = cols * rows,
+        stepSeconds = 1 / 30;
+      const cliffs = [
+        [38, 65, 130],
+        [143, 4, 90],
+        [326, 25, 78],
+        [395, 24, 52],
+        [748, 2, 106],
+        [842, 28, 64],
+        [1140, 58, 138],
+        [1195, 195, 72],
+        [1190, 422, 94],
+        [1154, 739, 145],
+        [1026, 757, 63],
+        [662, 764, 96],
+        [593, 749, 54],
+        [147, 746, 112],
+        [35, 679, 102],
+        [0, 435, 76],
+        [415, 395, 62],
+        [376, 421, 36],
+        [805, 258, 53],
+        [846, 229, 32],
+        [776, 558, 45],
+        [65, 555, 22],
+      ];
+      const pylons = [
+        [556, 195],
+        [640, 380],
+        [556, 565],
+      ];
+      const colors = ["#56eeff", "#ac91ff", "#ffc369"],
+        names = ["Vector", "Pulse", "Helix"];
+      const bases = [
+        [211, 284, -0.18],
+        [325, 578, -0.67],
+        [968, 561, -2.56],
+      ];
+      const grid = new Uint8Array(total);
+      const sq = (x) => x * x,
+        range = (x, y, a, b) => Math.hypot(x - a, y - b);
+      const address = (x, y) => Math.floor(x / 10) + cols * Math.floor(y / 10);
+      const world = (i) => [10 * (i % cols) + 5, 10 * Math.floor(i / cols) + 5];
+      let fleets, active, fieldOn, frameNo, resolves, message;
+      function beamDistance(x, y) {
+        const t = Math.min(
+          1,
+          Math.max(0, ((x - 556) * 84 + (185 - Math.abs(y - 380)) * 185) / (84 * 84 + 185 * 185)),
+        );
+        return Math.hypot(x - 556 - 84 * t, Math.abs(y - 380) - 185 + 185 * t);
+      }
+      function rebuild() {
+        for (let i = 0; i < total; i++) {
+          let [x, y] = world(i);
+          grid[i] =
+            x < 22 ||
+            x > 1178 ||
+            y < 22 ||
+            y > 738 ||
+            cliffs.some(([a, b, r]) => sq(x - a) + sq(y - b) < sq(r + 12)) ||
+            pylons.some(([a, b]) => range(x, y, a, b) < 29) ||
+            (fieldOn && beamDistance(x, y) < 16)
+              ? 1
+              : 0;
+        }
+      }
+      function safe(x, y) {
+        return x >= 0 && y >= 0 && x < 1200 && y < 760 && !grid[address(x, y)];
+      }
+      function clearRay(x, y, a, b) {
+        const samples = Math.ceil(range(x, y, a, b) / 4);
+        for (let n = 1; n <= samples; n++)
+          if (!safe(x + ((a - x) * n) / samples, y + ((b - y) * n) / samples)) return false;
+        return true;
+      }
+      function reset() {
+        active = frameNo = resolves = 0;
+        fieldOn = true;
+        message = "";
+        rebuild();
+        fleets = bases.map(([x, y, h], id) => {
+          const units = [];
+          for (let row = 0; row < 12; row++)
+            for (let k = 0; k <= row; k++) {
+              const f = (7.33 - row) * 16,
+                l = (k - row * 0.5) * 18;
+              const px = x + Math.cos(h) * f - Math.sin(h) * l,
+                py = y + Math.sin(h) * f + Math.cos(h) * l;
+              units.push({
+                x: px,
+                y: py,
+                gx: px,
+                gy: py,
+                h,
+                v: 0,
+                phase: units.length * 2.4,
+                trail: [],
+              });
+            }
+          return { id, x, y, units, goal: null, stationary: 78, field: null, track: [], duration: 0 };
+        });
+      }
+      // A reverse breadth-first flood builds a shared direction field for the whole wing.
+      function flood(x, y) {
+        const root = address(x, y),
+          next = new Int16Array(total).fill(-1),
+          queue = new Int16Array(total);
+        let read = 0,
+          end = 1;
+        queue[0] = root;
+        next[root] = root;
+        while (read < end) {
+          const node = queue[read++];
+          for (const offset of [cols, 1, -cols, -1]) {
+            let neighbor = node + offset;
+            if (next[neighbor] === -1 && !grid[neighbor]) {
+              next[neighbor] = node;
+              queue[end++] = neighbor;
+            }
+          }
+        }
+        return next;
+      }
+      function steer(field, x, y, a, b) {
+        if (clearRay(x, y, a, b)) return [a, b];
+        let i = address(x, y),
+          p = world(i);
+        for (let k = 0; k < 25; k++) {
+          let j = field[i];
+          if (j < 0 || j === i) break;
+          let q = world(j);
+          if (!clearRay(x, y, ...q)) break;
+          p = q;
+          i = j;
+        }
+        return p;
+      }
+      function plan(f) {
+        const [a, b] = f.goal;
+        f.field = flood(a, b);
+        resolves++;
+        let lead = f.units.reduce((best, u) =>
+          range(u.x, u.y, f.x, f.y) < range(best.x, best.y, f.x, f.y) ? u : best,
+        );
+        let x = lead.x,
+          y = lead.y;
+        f.track = [[x, y]];
+        for (let k = 0; k < 100 && range(x, y, a, b) > 1; k++) {
+          [x, y] = steer(f.field, x, y, a, b);
+          f.track.push([x, y]);
+        }
+      }
+      function anchorAllowed(x, y) {
+        return safe(x, y) && beamDistance(x, y) > 32;
+      }
+      function command(id, x, y) {
+        const f = fleets[id];
+        // Find a compact landing zone with a clear radial approach to each point.
+        let a = x,
+          b = y,
+          posts;
+        for (let attempt = 0; attempt < 160; attempt++) {
+          const spiral = attempt * 2.4,
+            r = 12 * Math.sqrt(attempt);
+          a = x + Math.cos(spiral) * r;
+          b = y + Math.sin(spiral) * r;
+          if (!anchorAllowed(a, b)) continue;
+          posts = [];
+          for (let j = 0; j < 190 && posts.length < 78; j++) {
+            let angle = j * 2.399963,
+              radius = 10.5 * Math.sqrt(j + 1);
+            let px = a + radius * Math.cos(angle),
+              py = b + radius * Math.sin(angle);
+            if (
+              anchorAllowed(px, py) &&
+              clearRay(a, b, px, py) &&
+              (Math.sign(px - 640 + (Math.abs(py - 380) * 84) / 185) ===
+                Math.sign(a - 640 + (Math.abs(b - 380) * 84) / 185) ||
+                Math.abs(b - 380) > 310)
+            )
+              posts.push([px, py]);
+          }
+          if (posts.length === 78) break;
+        }
+        if (!posts || posts.length < 78) {
+          message = "No safe landing zone nearby.";
+          return false;
+        }
+        const h = Math.atan2(b - f.y, a - f.x),
+          s = Math.sin(h),
+          c = Math.cos(h);
+        const orderBySide = (x, y) => y * c - x * s;
+        posts.sort(([x, y], [u, v]) => orderBySide(x, y) - orderBySide(u, v));
+        [...f.units]
+          .sort((p, q) => orderBySide(p.x, p.y) - orderBySide(q.x, q.y))
+          .forEach((u, i) => {
+            [u.gx, u.gy] = posts[i];
+            u.trail = [];
+          });
+        f.goal = [a, b];
+        f.stationary = 0;
+        f.duration = 0;
+        plan(f);
+        message = range(x, y, a, b) > 5 ? "Landing zone adjusted for clearance." : "";
+        return true;
+      }
+      function barrier() {
+        if (!fieldOn && fleets.some((f) => f.units.some((u) => beamDistance(u.x, u.y) < 25))) {
+          message = "Flight corridor occupied. Try again when clear.";
+          return false;
+        }
+        fieldOn = !fieldOn;
+        rebuild();
+        message = "";
+        for (const f of fleets) if (f.goal && f.stationary < 78) plan(f);
+        return true;
+      }
+      function advance() {
+        frameNo++;
+        for (const f of fleets) {
+          if (!f.goal || f.stationary === 78) continue;
+          f.duration++;
+          f.stationary = 0;
+          const [ax, ay] = f.goal,
+            bins = new Map();
+          for (const u of f.units) {
+            let dx = u.gx - u.x,
+              dy = u.gy - u.y,
+              d = Math.hypot(dx, dy);
+            if (d < 0.5) {
+              u.x = u.gx;
+              u.y = u.gy;
+              u.v = 0;
+              f.stationary++;
+              continue;
+            }
+            let [tx, ty] = clearRay(u.x, u.y, u.gx, u.gy)
+              ? [u.gx, u.gy]
+              : steer(f.field, u.x, u.y, ax, ay);
+            const desired = Math.atan2(ty - u.y, tx - u.x);
+            u.h += Math.atan2(Math.sin(desired - u.h), Math.cos(desired - u.h)) * 0.34;
+            u.v = Math.min(4.1 + Math.cos(u.phase) * 0.34, u.v + 0.27, range(u.x, u.y, tx, ty));
+            let nx = u.x + Math.cos(desired) * u.v,
+              ny = u.y + Math.sin(desired) * u.v;
+            if (safe(nx, ny)) {
+              u.x = nx;
+              u.y = ny;
+            } else {
+              let [cx, cy] = world(address(u.x, u.y));
+              u.x = (cx + u.x) * 0.5;
+              u.y = (cy + u.y) * 0.5;
+            }
+            // Local spatial hash. Keep moving neighbours apart while preserving access to narrow airspace.
+            const key = Math.floor(u.x / 16) + 100 * Math.floor(u.y / 16);
+            for (const offset of [-101, -100, -99, -1, 0, 1, 99, 100, 101]) {
+              const near = bins.get(key + offset);
+              if (!near) continue;
+              for (const v of near) {
+                let x = u.x - v.x,
+                  y = u.y - v.y,
+                  r = Math.hypot(x, y);
+                if (r >= 15 || !r || d < 6) continue;
+                let force = (0.33 * (15 - r)) / r,
+                  ox = (x - y * 0.14) * force,
+                  oy = (y + x * 0.14) * force;
+                if (safe(u.x + ox, u.y + oy)) {
+                  u.x += ox;
+                  u.y += oy;
+                }
+                if (safe(v.x - ox, v.y - oy)) {
+                  v.x -= ox;
+                  v.y -= oy;
+                }
+              }
+            }
+            if (!bins.has(key)) bins.set(key, []);
+            bins.get(key).push(u);
+            if (frameNo % 2 === 0) {
+              u.trail.push([u.x, u.y]);
+              if (u.trail.length > 5) u.trail.shift();
+            }
+          }
+          f.x = f.units.reduce((n, u) => n + u.x, 0) / 78;
+          f.y = f.units.reduce((n, u) => n + u.y, 0) / 78;
+          if (f.stationary === 78) f.track = [];
+        }
+      }
+      reset();
+    </script>
+    <script>
+      const el = (id) => document.getElementById(id),
+        screenMap = document.querySelector("canvas");
+      function layer(w, h) {
+        const l = document.createElement("canvas");
+        l.width = w;
+        l.height = h;
+        return l;
+      }
+      let backdrop = layer(1800, 1140),
+        g = backdrop.getContext("2d"),
+        seed = 74165;
+      const rng = () => (seed = (Math.imul(seed, 22695477) + 1) >>> 0) / 4294967296;
+      function shape(pts, fill, edge, weight = 1) {
+        g.beginPath();
+        g.moveTo(...pts[0]);
+        for (let j = 1; j < pts.length; j++) g.lineTo(...pts[j]);
+        if (fill) {
+          g.closePath();
+          g.fillStyle = fill;
+          g.fill();
+        }
+        if (edge) {
+          g.strokeStyle = edge;
+          g.lineWidth = weight;
+          g.stroke();
+        }
+      }
+      function stroke(points, c, w = 1) {
+        shape(points, null, c, w);
+      }
+      function disc(x, y, r, c) {
+        g.beginPath();
+        g.arc(x, y, r, 0, Math.PI * 2);
+        g.fillStyle = c;
+        g.fill();
+      }
+      function ring(x, y, r, c, w = 1, a = 0, b = 2 * Math.PI) {
+        g.beginPath();
+        g.arc(x, y, r, a, b);
+        g.strokeStyle = c;
+        g.lineWidth = w;
+        g.stroke();
+      }
+      function light(x, y, r, c, opacity = 1) {
+        let glow = g.createRadialGradient(x, y, 0, x, y, r);
+        glow.addColorStop(0, c);
+        glow.addColorStop(1, c + "00");
+        g.save();
+        g.globalCompositeOperation = "lighter";
+        g.globalAlpha = opacity;
+        g.fillStyle = glow;
+        g.fillRect(x - r, y - r, 2 * r, 2 * r);
+        g.restore();
+      }
+      function hex(x, y, r, stretch = 1) {
+        return Array.from({ length: 6 }, (_, i) => [
+          x + Math.cos((i * Math.PI) / 3) * r,
+          y + Math.sin((i * Math.PI) / 3) * r * stretch,
+        ]);
+      }
+      function shard(x, y, r, h, crystal) {
+        let base = hex(x, y, r, 0.84),
+          cap = base.map(([x, y]) => [x - h * 0.22, y - h]);
+        let tone = crystal ? 180 + rng() * 25 : 208 + rng() * 20,
+          l = crystal ? 46 + rng() * 15 : 16 + rng() * 13;
+        let color = (k) => "hsl(" + tone + " " + (crystal ? 79 : 34) + "% " + k + "%)";
+        for (let i = 0; i < 3; i++) {
+          shape(
+            [cap[i], cap[i + 1], base[i + 1], base[i]],
+            color(l * [0.27, 0.45, 0.7][i]),
+            "#040915",
+            1,
+          );
+          if (h > 20)
+            stroke(
+              [
+                [cap[i][0], cap[i][1] + 5],
+                [cap[i + 1][0], cap[i + 1][1] + 5],
+              ],
+              color(l * 0.78),
+              1.3,
+            );
+        }
+        shape(cap, color(l), crystal ? "#92f5ff" : "#0e1a2b", 1.3);
+        shape([cap[0], cap[1], cap[2], cap[4]], "#0b11212e");
+        stroke([cap[2], cap[3], cap[4], cap[5]], crystal ? "#e6fbff" : "#889cbd80", 1.6);
+        if (crystal) light(x - h * 0.22, y - h, r * 3, "#0ad6ff", 0.25);
+      }
+      function terrain() {
+        g.scale(1.5, 1.5);
+        g.fillStyle = "#101c2e";
+        g.fillRect(0, 0, 1200, 760);
+        const mesh = Array.from({ length: 22 }, (_, j) =>
+          Array.from({ length: 33 }, (_, i) => [i * 42 + rng() * 33 - 45, j * 42 + rng() * 33 - 45]),
+        );
+        for (let j = 0; j < 21; j++)
+          for (let i = 0; i < 32; i++) {
+            const a = mesh[j][i],
+              b = mesh[j][i + 1],
+              c = mesh[j + 1][i],
+              d = mesh[j + 1][i + 1];
+            for (const tri of [
+              [a, b, c],
+              [b, c, d],
+            ])
+              shape(tri, "hsl(" + (211 + rng() * 9) + " 41% " + (10 + rng() * 5) + "%)");
+          }
+        for (let j = 0; j < 24; j++) {
+          const y = j * 8 + 65;
+          let points = [];
+          for (let x = 0; x < 1210; x += 5)
+            points.push([x, y + 83 * Math.sin(x / 145 + j * 0.042) + 35 * Math.cos(x / 89)]);
+          stroke(points, "#6b9ed017", 1);
+          stroke(
+            points.map(([x, y]) => [1200 - x, 760 - y]),
+            "#6b9ed012",
+            1,
+          );
+        }
+        for (let i = 0; i < 22000; i++) {
+          let x = rng() * 1200,
+            y = rng() * 760;
+          disc(x, y, rng() * 1.1, i % 2 ? "#02071360" : "#669bd52b");
+        }
+        for (let i = 0; i < 18; i++)
+          light(rng() * 1200, rng() * 760, 120 + rng() * 240, i % 2 ? "#124878" : "#234083", 0.11);
+        for (let x = 0; x < 1200; x += 60) {
+          stroke(
+            [
+              [x, 0],
+              [x, 760],
+            ],
+            "#69c4ff14",
+          );
+          for (let y = 20; y < 760; y += 60) {
+            if (x === 0)
+              stroke(
+                [
+                  [0, y],
+                  [1200, y],
+                ],
+                "#69c4ff14",
+              );
+            stroke(
+              [
+                [x - 2.5, y],
+                [x + 2.5, y],
+              ],
+              "#81b9dc54",
+            );
+            stroke(
+              [
+                [x, y - 2.5],
+                [x, y + 2.5],
+              ],
+              "#81b9dc54",
+            );
+          }
+        }
+        // Inlaid service tracks, light strips and instrument pads.
+        for (let path of [
+          [
+            [0, 300],
+            [295, 300],
+            [485, 110],
+            [829, 110],
+            [1040, 321],
+            [1200, 321],
+          ],
+          [
+            [200, 760],
+            [360, 600],
+            [458, 600],
+            [655, 403],
+            [950, 403],
+            [1200, 653],
+          ],
+          [
+            [556, 565],
+            [704, 713],
+            [1040, 713],
+          ],
+          [
+            [640, 380],
+            [716, 304],
+            [716, 0],
+          ],
+        ]) {
+          stroke(path, "#060c18aa", 17);
+          stroke(path, "#334460", 13);
+          stroke(path, "#111e30", 11);
+          g.setLineDash([20, 7]);
+          stroke(path, "#51688e", 2.5);
+          g.setLineDash([]);
+          g.setLineDash([5, 76]);
+          stroke(path, "#75d5ff", 2);
+          g.setLineDash([]);
+        }
+        for (let [x, y] of [
+          [979, 320],
+          [215, 280],
+          [406, 112],
+          [947, 538],
+          [326, 577],
+        ]) {
+          disc(x, y, 78, "#0a142279");
+          ring(x, y, 78, "#445572", 2);
+          ring(x, y, 71, "#111a2c", 7);
+          for (let k = 0; k < 12; k++)
+            ring(x, y, 71, k % 3 ? "#303f58" : "#6398b1", 4, k * 0.524, k * 0.524 + 0.44);
+          shape(hex(x, y, 51), "#15223888", "#4e6080", 1.4);
+          ring(x, y, 37, "#455575", 1);
+          for (let j = 0; j < 6; j++) stroke([hex(x, y, 37)[j], hex(x, y, 65)[j]], "#31415b", 2);
+        }
+        for (const [x, y, r] of cliffs) {
+          for (let k = 0; k < 4; k++) disc(x + 7, y + 12, r + 20 - k * 6, "#02071157");
+          disc(x, y, r, "#040b17");
+          let stones = [];
+          for (let j = 0; j < 65; j++) {
+            let t = rng() * 6.283,
+              rho = Math.sqrt(rng()) * r * 1.02,
+              w = (0.08 + rng() * 0.28) * Math.min(r, 100);
+            stones.push([
+              x + rho * Math.cos(t),
+              y + rho * Math.sin(t),
+              w,
+              w * (0.65 + rng() * 0.94),
+              rng() < 0.045 && w < 18,
+            ]);
+          }
+          stones.sort((a, b) => a[1] - b[1]).forEach((s) => shard(...s));
+        }
+        for (let [x, y] of [
+          [440, 344],
+          [751, 268],
+          [779, 596],
+          [261, 78],
+          [1061, 174],
+          [104, 666],
+          [1085, 631],
+          [156, 68],
+          [657, 697],
+        ]) {
+          light(x, y, 100, "#0f8ade", 0.26);
+          for (let j = 0; j < 6; j++)
+            shard(x + 18 * rng() - 9, y + 15 * rng(), 3 + rng() * 6, 9 + rng() * 27, true);
+        }
+        const vignette = g.createRadialGradient(600, 380, 255, 600, 380, 710);
+        vignette.addColorStop(0, "#02081800");
+        vignette.addColorStop(1, "#020512ae");
+        g.fillStyle = vignette;
+        g.fillRect(0, 0, 1200, 760);
+        g = screenMap.getContext("2d");
+        g.scale(1.5, 1.5);
+        g.lineJoin = "round";
+        g.lineCap = "round";
+      }
+      function shield(t) {
+        let col = fieldOn ? "#ff3765" : "#668298";
+        for (let j = 0; j < 2; j++) {
+          let [x, y] = pylons[j],
+            [u, v] = pylons[j + 1];
+          g.save();
+          g.translate(x, y);
+          g.rotate(Math.atan2(v - y, u - x));
+          let length = range(x, y, u, v);
+          stroke(
+            [
+              [0, 0],
+              [length, 0],
+            ],
+            "#060f20",
+            15,
+          );
+          for (let k = 0; k < length; k += 13)
+            stroke(
+              [
+                [k, -5],
+                [k + 4, 5],
+              ],
+              "#37465f",
+              3,
+            );
+          if (fieldOn) {
+            for (let m = 0; m < length; m += 34) light(m, 0, 80, col, 0.14);
+            for (let w of [36, 23, 14, 7, 3])
+              stroke(
+                [
+                  [0, 0],
+                  [length, 0],
+                ],
+                w === 3 ? "#ffecf6" : col + (w > 14 ? "20" : "a3"),
+                w,
+              );
+            for (let k = 0; k < 14; k++) {
+              let a = (t * 50 + 16 * k) % length;
+              stroke(
+                [
+                  [a - 4, -10],
+                  [a + 2, 0],
+                  [a - 4, 10],
+                ],
+                "#ff7494bb",
+                1.6,
+              );
+            }
+          }
+          g.restore();
+        }
+        for (let [x, y] of pylons) {
+          disc(x + 5, y + 6, 29, "#0409169a");
+          shape(hex(x, y, 28), "#1d293d", "#02091a", 3);
+          shape(hex(x, y, 24), "#101725", "#7183a4", 1.4);
+          for (let k = 0; k < 6; k++)
+            ring(x, y, 19, k % 2 ? "#687d9d" : col, 4, k * 1.047 + 0.08, k * 1.047 + 0.9);
+          shape(hex(x, y, 11), col, "#080e1d", 3);
+          shape(hex(x, y, 5), "#fffcfb");
+          if (fieldOn) light(x, y, 49, col, 0.64 + 0.09 * Math.sin(t * 4));
+        }
+      }
+      const droneTiles = colors.map((col) => {
+        const tile = layer(108, 108),
+          old = g;
+        g = tile.getContext("2d");
+        g.translate(54, 54);
+        g.scale(2, 2);
+        light(0, 0, 24, col, 0.17);
+        shape(
+          [
+            [-13, -3],
+            [-3, -1],
+            [-3, 1],
+            [-13, 3],
+            [-9, 0],
+          ],
+          col + "99",
+        );
+        shape(
+          [
+            [10, 0],
+            [-6, -8],
+            [-4, 0],
+            [-6, 8],
+          ],
+          "#081427",
+          "#08101e",
+          2,
+        );
+        for (let side of [-1, 1]) {
+          shape(
+            [
+              [7, 0],
+              [-6, side * 7],
+              [-3, side * 3],
+            ],
+            col,
+          );
+          shape(
+            [
+              [4, 0],
+              [-4, side * 4],
+              [-2, 0],
+            ],
+            "#425677",
+          );
+          stroke(
+            [
+              [-7, side * 5],
+              [-5, side * 5],
+            ],
+            "#eaffff",
+            1.5,
+          );
+        }
+        shape(
+          [
+            [9, 0],
+            [0, -2.1],
+            [-4, 0],
+            [0, 2.1],
+          ],
+          "#f3fcff",
+        );
+        disc(-3, 0, 2.3, col);
+        light(-4, 0, 7, col, 0.56);
+        g = old;
+        return tile;
+      });
+      function tag(x, y, str, color) {
+        let mobile = screenMap.clientWidth < 600;
+        g.font = mobile ? "bold 24px monospace" : "bold 14px monospace";
+        g.textAlign = "center";
+        let w = g.measureText(str).width + 26;
+        g.fillStyle = "#060e1ef0";
+        g.strokeStyle = color + "99";
+        g.lineWidth = 1;
+        g.beginPath();
+        g.roundRect(x - w / 2, y - (mobile ? 21 : 14), w, mobile ? 41 : 27, 5);
+        g.fill();
+        g.stroke();
+        g.fillStyle = color;
+        g.fillText(str, x, y + (mobile ? 8 : 5));
+      }
+      function destination(f) {
+        return f.x > 620 ? [215, 280] : [979, 320];
+      }
+      function render(t) {
+        g.drawImage(backdrop, 0, 0, 1200, 760);
+        shield(t);
+        for (let j = 0; j < 95; j++) {
+          let x = (j * 236.4 + t * 7) % 1200,
+            y = (j * 97.24 + Math.sin(t + j) * 10) % 760;
+          disc(x, y, 1.25, "#95daff66");
+        }
+        let focus = fleets[active],
+          tint = colors[active];
+        for (let f of fleets) {
+          let color = colors[f.id];
+          light(f.x, f.y, 168, color, 0.09);
+          if (f.track.length && el("paths").checked) {
+            g.setLineDash([10, 10]);
+            g.lineDashOffset = -t * 25;
+            stroke(f.track, color + "b0", 2);
+            g.setLineDash([]);
+            g.lineDashOffset = 0;
+          }
+        }
+        let [bx, by] = focus.stationary === 78 ? destination(focus) : focus.goal;
+        light(bx, by, 72, tint, 0.24);
+        for (let j = 0; j < 4; j++)
+          ring(bx, by, 34, tint, 3, t + (j * Math.PI) / 2, t + (j * Math.PI) / 2 + 1);
+        ring(bx, by, 19 + 11 * Math.sin(t * 2), tint + "af", 1.4);
+        shape(
+          [
+            [bx, by - 11],
+            [bx + 11, by],
+            [bx, by + 11],
+            [bx - 11, by],
+            [bx, by - 11],
+          ],
+          "#081b30",
+          tint,
+          2,
+        );
+        disc(bx, by, 4, "#ffffff");
+        if (focus.stationary === 78) tag(bx, by + 61, "BEACON", tint);
+        for (let f of fleets) {
+          let col = colors[f.id];
+          if (f === focus && f.stationary === 78)
+            for (let k = 0; k < 4; k++)
+              ring(f.x, f.y, 134, col + "8a", 2, k * 1.571 + 0.43, k * 1.571 + 1.14);
+          for (let u of f.units) {
+            if (u.v > 0.1 && u.trail.length > 1) stroke(u.trail, col + "64", 2.3);
+            g.fillStyle = "#010410ab";
+            g.beginPath();
+            g.ellipse(u.x + 4, u.y + 7, 7, 4, u.h, 0, Math.PI * 2);
+            g.fill();
+          }
+          for (let u of f.units) {
+            g.save();
+            g.translate(u.x, u.y + 1.4 * Math.sin(2 * t + u.phase));
+            g.rotate(u.h);
+            g.drawImage(droneTiles[f.id], -27, -27, 54, 54);
+            g.restore();
+          }
+          let tx = Math.max(84, Math.min(1116, f.x)),
+            ty = f.y < 153 ? f.y + 136 : f.y - 128;
+          tag(
+            tx,
+            ty,
+            (f === focus ? "◆ " : "") +
+              names[f.id].toUpperCase() +
+              (screenMap.clientWidth < 600 ? "" : "  /  78"),
+            col,
+          );
+        }
+        for (let [x, y, sx, sy] of [
+          [18, 18, 1, 1],
+          [1182, 18, -1, 1],
+          [18, 742, 1, -1],
+          [1182, 742, -1, -1],
+        ])
+          stroke(
+            [
+              [x + sx * 21, y],
+              [x, y],
+              [x, y + sy * 21],
+            ],
+            "#b9e1f998",
+            2,
+          );
+      }
+      let halted = false,
+        rate = 1,
+        previous = 0,
+        buffer = 0;
+      function select(id) {
+        active = id;
+        message = "";
+        refresh();
+      }
+      const buttons = names.map((name, id) => {
+        let b = document.createElement("button");
+        b.className = "wing";
+        b.style.setProperty("--tint", colors[id]);
+        const silhouette = [
+          "M3 7 20 13 37 7 29 20 20 28 11 20Z",
+          "M1 4 15 12 20 4 25 12 39 4 32 22 20 28 8 22Z",
+          "M0 12 10 3 20 12 30 3 40 12 20 29Z",
+        ][id];
+        b.innerHTML =
+          '<svg viewBox="0 0 40 32"><path d="' +
+          silhouette +
+          '" fill="var(--tint)"/><path fill="#102339" d="M10 13 20 17 30 13 20 24Z"/><path fill="white" d="M16 14 20 10 24 14 20 18Z"/></svg><span><strong>' +
+          name +
+          "</strong><small>78 drones</small></span><kbd>" +
+          (id + 1) +
+          "</kbd>";
+        b.onclick = () => select(id);
+        document.querySelector(".wings").append(b);
+        return b;
+      });
+      function refresh() {
+        const current = fleets[active];
+        document.documentElement.style.setProperty("--active", colors[active]);
+        buttons.forEach((b, i) => {
+          b.classList.toggle("selected", i === active);
+          b.setAttribute("aria-pressed", i === active);
+        });
+        el("switch").classList.toggle("on", fieldOn);
+        el("switch").setAttribute("aria-pressed", fieldOn);
+        el("tip").textContent = fieldOn
+          ? "Disable the field mid-flight to open a shortcut through the basin."
+          : "Field offline. Enable it to force incoming drones around the emitters.";
+        el("hint").textContent =
+          message ||
+          (halted
+            ? "Paused. Set a destination and press Play."
+            : current.stationary < 78
+              ? "Tap new terrain to redirect " + names[active] + "."
+              : "Select a wing, then tap the terrain to redirect it.");
+        el("deploy").innerHTML =
+          current.stationary < 78
+            ? "Reissue destination <span>↻</span>"
+            : "Deploy to beacon <span>↗</span>";
+        el("pause").textContent = halted ? "▶ Play" : "Ⅱ Pause";
+        el("live").textContent = halted ? "Paused" : "Simulation live";
+        el("speed").textContent = rate + "×";
+        el("unit").textContent = names[active];
+        el("unit").style.color = colors[active];
+        telemetry();
+      }
+      function telemetry() {
+        const f = fleets[active];
+        el("landed").textContent = f.stationary;
+        el("moving").textContent = 78 - f.stationary;
+        el("seconds").textContent = (f.duration / 30).toFixed(1) + " s";
+        el("solves").textContent = resolves;
+        el("bar").style.width = (100 * f.stationary) / 78 + "%";
+        el("clock").textContent =
+          "T+ " +
+          [Math.floor(frameNo / 1800), Math.floor(frameNo / 30) % 60]
+            .map((n) => String(n).padStart(2, "0"))
+            .join(":");
+      }
+      screenMap.onclick = (e) => {
+        let rect = screenMap.getBoundingClientRect(),
+          x = ((e.clientX - rect.left) * 1200) / rect.width,
+          y = ((e.clientY - rect.top) * 760) / rect.height;
+        for (let f of fleets)
+          if (f.id !== active && f.units.some((u) => range(x, y, u.x, u.y) < 16)) {
+            select(f.id);
+            return;
+          }
+        command(active, x, y);
+        refresh();
+      };
+      el("deploy").onclick = () => {
+        const f = fleets[active];
+        command(active, ...(f.stationary < 78 ? f.goal : destination(f)));
+        refresh();
+      };
+      el("switch").onclick = () => {
+        barrier();
+        refresh();
+      };
+      el("speed").onclick = () => {
+        rate = rate === 1 ? 2 : rate === 2 ? 4 : 1;
+        refresh();
+      };
+      el("pause").onclick = () => {
+        halted = !halted;
+        refresh();
+      };
+      el("reset").onclick = () => {
+        reset();
+        halted = false;
+        rate = 1;
+        buffer = 0;
+        el("paths").checked = true;
+        refresh();
+      };
+      addEventListener("keydown", (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+        if (["1", "2", "3"].includes(e.key)) select(+e.key - 1);
+        let id = { b: "switch", r: "reset", " ": "pause" }[e.key.toLowerCase()];
+        if (id && !(e.key === " " && e.target.matches("input,button:focus-visible"))) {
+          e.preventDefault();
+          el(id).click();
+        }
+      });
+      function animate(now) {
+        if (!halted) {
+          buffer += Math.min(120, now - previous) * rate;
+          const moving = fleets[active].stationary !== 78;
+          while (buffer >= 1000 / 30) {
+            advance();
+            buffer -= 1000 / 30;
+          }
+          if (moving && fleets[active].stationary === 78) refresh();
+          else if (frameNo % 3 === 0) telemetry();
+        }
+        previous = now;
+        render(frameNo / 30);
+        requestAnimationFrame(animate);
+      }
+      terrain();
+      refresh();
+      requestAnimationFrame(animate);
+    </script>
+  </body>
+</html>
