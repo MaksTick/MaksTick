@@ -4,9 +4,9 @@
 
 **Game systems &nbsp; / &nbsp; B2B SaaS &nbsp; / &nbsp; Applied cryptography**
 
-**2021 — Present** &nbsp; · &nbsp; Software development
+**2021 — Present** &nbsp; · &nbsp; Junior → Mid-level → Mid-level+ → **Senior**
 
-I build gameplay systems and backend services for B2B products. My experience spans Senior Developer and Product Developer roles and includes work in applied cryptography.
+I build gameplay systems and backend services for B2B products. I’ve also worked as a Product Developer and have experience in applied cryptography.
 
 My commercial work is under NDA. These independent demos show how I approach engineering problems in practice.
 
