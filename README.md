@@ -1,7 +1,7 @@
-[![MaksTick — Senior Software Developer · Game Systems, B2B SaaS and Cryptography](./skyline.svg)](https://makstick.github.io/MaksTick/)
+[![MaksTick — Senior Software Developer · Game Systems, B2B SaaS and Cryptography](./skyline.svg)](https://github.com/MaksTick/swarm-engine)
 
 <p align="center">
-<a href="https://makstick.github.io/MaksTick/"><img width="32%" src="./assets/play.svg" alt="Play Palanka · Game systems"></a>
+<a href="https://github.com/MaksTick/swarm-engine"><img width="32%" src="./assets/play.svg" alt="Swarm Engine · Game systems"></a>
 <a href="https://github.com/MaksTick/pulse"><img width="32%" src="./assets/backend.svg" alt="Explore Pulse · B2B SaaS"></a>
 <a href="https://github.com/MaksTick/vault"><img width="32%" src="./assets/security.svg" alt="Open Vault · Applied cryptography"></a>
 </p>
@@ -10,7 +10,7 @@
 
 I build gameplay systems and backend services for B2B products. I’ve also worked as a Product Developer and have experience in applied cryptography.
 
-**2021 — Present** &nbsp; · &nbsp; Junior → Mid-level → Mid-level+ → **Senior**
+**5+ years of experience** · 2021 — Present &nbsp; · &nbsp; Junior → Mid-level → Mid-level+ → **Senior**
 
 <kbd> C++ </kbd> &nbsp; <kbd> C# </kbd> &nbsp; <kbd> Go </kbd> &nbsp; <kbd> Python </kbd> &nbsp; <kbd> Java </kbd>
 
@@ -25,14 +25,6 @@ I build gameplay systems and backend services for B2B products. I’ve also work
 - **Technical leadership** — I’ve reviewed code, mentored developers and helped teammates weigh design alternatives.
 
 Product names and production metrics are confidential. The examples below are independent projects with reproducible tests.
-
-### 🟢 Palanka · Real-time pathfinding
-
-[![Play the stockade crossing in your browser](./docs/preview.png)](https://makstick.github.io/MaksTick/)
-
-**Close the gate mid-march.** Watch 24 soldiers split around the stockade and reform on the other side. This standalone browser demo combines A* routing, formation planning and local steering.
-
-[Launch demo ↗](https://makstick.github.io/MaksTick/) · [Design notes](./docs/) · [Source](./docs/index.html) · [Tests](./docs/test.cjs)
 
 ### 🟠 MaksTick Labs
 
