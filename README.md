@@ -8,20 +8,20 @@ I design gameplay mechanics and write the code behind them. On the backend, I bu
 
 <kbd> C# </kbd> &nbsp; <kbd> C++ </kbd> &nbsp; <kbd> Java </kbd> &nbsp; <kbd> Python </kbd> &nbsp; <kbd> Go (Golang) </kbd>
 
-| Game development | Backend engineering |
+### MaksTick Labs
+
+[![Swarm Engine — 1,000 agents navigating ten gates](https://raw.githubusercontent.com/MaksTick/swarm-engine/HEAD/docs/swarm.gif)](https://github.com/MaksTick/swarm-engine)
+
+**[Swarm Engine](https://github.com/MaksTick/swarm-engine) · C++17**  
+1,000 agents follow precomputed routes through ten gates. The tests check 256,000 positions and verify that every agent returns to its starting point. Agents can overlap.
+
+| [Pulse · Go](https://github.com/MaksTick/pulse) | [Vault · C#](https://github.com/MaksTick/vault) |
 | :--- | :--- |
-| Real-time simulation | B2B SaaS applications |
-| Pathfinding and unit movement | API design and integrations |
-| Formation control | Background jobs and workflow automation |
+| [![Pulse API replay](https://raw.githubusercontent.com/MaksTick/pulse/HEAD/docs/pulse.gif)](https://github.com/MaksTick/pulse) | [![Vault round trip](https://raw.githubusercontent.com/MaksTick/vault/HEAD/docs/preview.gif)](https://github.com/MaksTick/vault) |
+| **Usage metering** · A bounded queue feeds a background worker. Retry the same event and the customer’s usage stays the same. In-memory demo. | **Applied cryptography** · Three fictional records make a round trip through AES-GCM encryption. Public demo passphrase. Never use real credentials. |
+
+Each repository includes a runnable demo, architecture diagram, tests and local benchmarks. Built with Codex.
 
 ### Engineering interests
 
-**Cybersecurity & applied cryptography** — I’m interested in how services verify who sent an event, detect tampering, and keep each customer’s data isolated.
-
-### How I approach system design
-
-| Design challenge | My approach | First test |
-| :--- | :--- | :--- |
-| **Game systems** · 100 units, one gate | Route the squad together, split it into columns at the gate, then rebuild the formation. | Send another squad the other way and measure the longest wait. |
-| **B2B SaaS** · Two requests, one invoice | Give each operation a unique key scoped to the customer. Enforce it in the database. | Send two simultaneous requests with the same key and check that only one invoice exists. |
-| **API security** · A signed webhook arrives twice | Verify the signature and timestamp with the provider’s SDK. Record the event ID to prevent duplicate processing. | Change one byte and expect rejection. Replay the original event and check that it has no second effect. |
+**Cybersecurity & applied cryptography** — I’m interested in how services verify incoming events, detect tampering and keep each customer’s data isolated.
