@@ -1,22 +1,24 @@
-[![MaksTick — Software Engineer · Game Systems and B2B SaaS](./skyline.svg)](https://makstick.github.io/MaksTick/)
+[![MaksTick — Senior Software Developer · Game Systems, B2B SaaS and Cryptography](./skyline.svg)](https://makstick.github.io/MaksTick/)
+
+<p align="center">
+<a href="https://makstick.github.io/MaksTick/"><img width="32%" src="./assets/play.svg" alt="Play Palanka · Game systems"></a>
+<a href="https://github.com/MaksTick/pulse"><img width="32%" src="./assets/backend.svg" alt="Explore Pulse · B2B SaaS"></a>
+<a href="https://github.com/MaksTick/vault"><img width="32%" src="./assets/security.svg" alt="Open Vault · Applied cryptography"></a>
+</p>
 
 ## Maks · Senior Software Developer
 
-**Game systems &nbsp; / &nbsp; B2B SaaS &nbsp; / &nbsp; Applied cryptography**
+I build gameplay systems and backend services for B2B products. I’ve also worked as a Product Developer and have experience in applied cryptography.
 
 **2021 — Present** &nbsp; · &nbsp; Junior → Mid-level → Mid-level+ → **Senior**
 
-I build gameplay systems and backend services for B2B products. I’ve also worked as a Product Developer and have experience in applied cryptography.
-
-**Open to senior engineering opportunities** in game development and backend systems.
-
-**[Email me · msdtraff@gmail.com](mailto:msdtraff@gmail.com)**
-
-**[▶ Play Palanka](https://makstick.github.io/MaksTick/)** &nbsp; · &nbsp; [Swarm Engine](https://github.com/MaksTick/swarm-engine) &nbsp; · &nbsp; [Pulse](https://github.com/MaksTick/pulse) &nbsp; · &nbsp; [Vault](https://github.com/MaksTick/vault)
-
 <kbd> C++ </kbd> &nbsp; <kbd> C# </kbd> &nbsp; <kbd> Go </kbd> &nbsp; <kbd> Python </kbd> &nbsp; <kbd> Java </kbd>
 
-### Commercial experience · NDA
+**Open to senior roles in game development and backend engineering.**
+
+[![Email Maks · msdtraff@gmail.com](./assets/contact.svg)](mailto:msdtraff@gmail.com)
+
+### 🟣 Commercial experience · NDA
 
 - **Architecture** — I’ve owned technical decisions from system design through implementation, balancing reliability, scalability and infrastructure costs.
 - **Performance** — I’ve identified bottlenecks and measured how changes affected system performance and operating costs.
@@ -24,7 +26,7 @@ I build gameplay systems and backend services for B2B products. I’ve also work
 
 Product names and production metrics are confidential. The examples below are independent projects with reproducible tests.
 
-### Palanka · Real-time pathfinding
+### 🟢 Palanka · Real-time pathfinding
 
 [![Play the stockade crossing in your browser](./docs/preview.png)](https://makstick.github.io/MaksTick/)
 
@@ -32,7 +34,7 @@ Product names and production metrics are confidential. The examples below are in
 
 [Launch demo ↗](https://makstick.github.io/MaksTick/) · [Design notes](./docs/) · [Source](./docs/index.html) · [Tests](./docs/test.cjs)
 
-### MaksTick Labs
+### 🟠 MaksTick Labs
 
 | [Swarm Engine · C++17](https://github.com/MaksTick/swarm-engine) | [Pulse · Go](https://github.com/MaksTick/pulse) | [Vault · C#](https://github.com/MaksTick/vault) |
 | :--- | :--- | :--- |
