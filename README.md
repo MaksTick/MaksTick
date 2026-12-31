@@ -1,8 +1,12 @@
 [![MaksTick — Software Engineer · Game Systems and B2B SaaS](./skyline.svg)](https://makstick.github.io/MaksTick/)
 
-## Maks · Gameplay & Backend Engineer
+## Maks · Senior Software Developer
 
-I build real-time simulations and B2B services. My work ranges from routing a thousand agents through narrow gates to making sure a retried API request never counts twice.
+**Game systems &nbsp; / &nbsp; B2B SaaS &nbsp; / &nbsp; Applied cryptography**
+
+I’ve worked as a Senior Developer and Product Developer, building gameplay systems and backend services. My experience also includes applied cryptography.
+
+My commercial projects are covered by NDAs. The independent demos below show how I approach problems like rerouting a squad mid-march and keeping usage counts accurate when clients retry requests.
 
 **[▶ Play Palanka](https://makstick.github.io/MaksTick/)** &nbsp; · &nbsp; [Swarm Engine](https://github.com/MaksTick/swarm-engine) &nbsp; · &nbsp; [Pulse](https://github.com/MaksTick/pulse) &nbsp; · &nbsp; [Vault](https://github.com/MaksTick/vault)
 
@@ -23,6 +27,6 @@ I build real-time simulations and B2B services. My work ranges from routing a th
 | [![Swarm](https://raw.githubusercontent.com/MaksTick/swarm-engine/HEAD/docs/swarm.gif)](https://github.com/MaksTick/swarm-engine) | [![Pulse](https://raw.githubusercontent.com/MaksTick/pulse/HEAD/docs/pulse.gif)](https://github.com/MaksTick/pulse) | [![Vault](https://raw.githubusercontent.com/MaksTick/vault/HEAD/docs/preview.gif)](https://github.com/MaksTick/vault) |
 | **Simulation** · 1,000 agents on precomputed routes through 10 gates. | **B2B SaaS** · In-memory usage metering with queued events and retry protection. | **Applied cryptography** · AES-GCM file encryption with fictional data and a public demo passphrase. |
 
-**Cybersecurity interests** · API authentication, tenant isolation and applied cryptography.
+**Cybersecurity interests** · API authentication, tenant isolation and secure key management.
 
 <sub>Portfolio demos built with Codex. Each project includes source code and reproducible checks.</sub>
