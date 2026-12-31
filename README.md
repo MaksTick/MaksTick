@@ -8,11 +8,19 @@
 
 I build gameplay systems and backend services for B2B products. I’ve also worked as a Product Developer and have experience in applied cryptography.
 
-My commercial work is under NDA. These independent demos show how I approach engineering problems in practice.
+**Open to senior engineering opportunities** in game development and backend systems.
 
 **[▶ Play Palanka](https://makstick.github.io/MaksTick/)** &nbsp; · &nbsp; [Swarm Engine](https://github.com/MaksTick/swarm-engine) &nbsp; · &nbsp; [Pulse](https://github.com/MaksTick/pulse) &nbsp; · &nbsp; [Vault](https://github.com/MaksTick/vault)
 
 <kbd> C++ </kbd> &nbsp; <kbd> C# </kbd> &nbsp; <kbd> Go </kbd> &nbsp; <kbd> Python </kbd> &nbsp; <kbd> Java </kbd>
+
+### Commercial experience · NDA
+
+- **Architecture** — I’ve owned technical decisions from system design through implementation, balancing reliability, scalability and infrastructure costs.
+- **Performance** — I’ve identified bottlenecks and measured how changes affected system performance and operating costs.
+- **Technical leadership** — I’ve reviewed code, mentored developers and helped teammates weigh design alternatives.
+
+Product names and production metrics are confidential. The examples below are independent projects with reproducible tests.
 
 ### Palanka · Real-time pathfinding
 
@@ -28,6 +36,9 @@ My commercial work is under NDA. These independent demos show how I approach eng
 | :--- | :--- | :--- |
 | [![Swarm](https://raw.githubusercontent.com/MaksTick/swarm-engine/HEAD/docs/swarm.gif)](https://github.com/MaksTick/swarm-engine) | [![Pulse](https://raw.githubusercontent.com/MaksTick/pulse/HEAD/docs/pulse.gif)](https://github.com/MaksTick/pulse) | [![Vault](https://raw.githubusercontent.com/MaksTick/vault/HEAD/docs/preview.gif)](https://github.com/MaksTick/vault) |
 | **Simulation** · 1,000 agents on precomputed routes through 10 gates. | **B2B SaaS** · In-memory usage metering with queued events and retry protection. | **Applied cryptography** · AES-GCM file encryption with fictional data and a public demo passphrase. |
+
+**Local benchmarks · Apple M1 Pro**  
+[Swarm Engine](https://github.com/MaksTick/swarm-engine) measured 2.86 µs per simulation tick for 1,000 agents, excluding route planning and rendering. [Pulse](https://github.com/MaksTick/pulse) measured 5.875 µs per accepted event across five runs (median, excluding network time).
 
 **Cybersecurity interests** · API authentication, tenant isolation and secure key management.
 
